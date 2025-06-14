@@ -674,9 +674,9 @@ class Macros {
 			return macro $v = $ctx.getInt64();
 		case PFloat:
 			#if !hxbit_double_floats
-			return macro v = $ctx.getFloat();
+			return macro $v = $ctx.getFloat();
 			#else
-			return macro v = $ctx.getDouble();
+			return macro $v = $ctx.getDouble();
 			#end
 		case PInt:
 			return macro $v = $ctx.getInt();
