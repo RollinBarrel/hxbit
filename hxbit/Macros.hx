@@ -579,7 +579,11 @@ class Macros {
 		case PInt64:
 			return macro $ctx.addInt64($v);
 		case PFloat:
+			#if !hxbit_double_floats
 			return macro $ctx.addFloat($v);
+			#else
+			return macro $ctx.addDouble($v);
+			#end
 		case PInt:
 			return macro $ctx.addInt($v);
 		case PBool:
@@ -669,7 +673,11 @@ class Macros {
 		case PInt64:
 			return macro $v = $ctx.getInt64();
 		case PFloat:
-			return macro $v = $ctx.getFloat();
+			#if !hxbit_double_floats
+			return macro v = $ctx.getFloat();
+			#else
+			return macro v = $ctx.getDouble();
+			#end
 		case PInt:
 			return macro $v = $ctx.getInt();
 		case PBool:
