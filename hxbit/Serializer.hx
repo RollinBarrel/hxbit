@@ -1126,7 +1126,12 @@ class Serializer {
 		return switch( t ) {
 		case PInt64: getInt64();
 		case PInt: getInt();
-		case PFloat: getFloat();
+		case PFloat: 
+			#if !hxbit_double_floats
+			getFloat();
+			#else
+			getDouble();
+			#end
 		case PAlias(t), PAliasCDB(t): readValue(t);
 		case PBool: getBool();
 		case PString: getString();
@@ -1227,7 +1232,11 @@ class Serializer {
 		case PInt:
 			addInt(v);
 		case PFloat:
+			#if !hxbit_double_floats
 			addFloat(v);
+			#else 
+			addDouble(v);
+			#end
 		case PAlias(t), PAliasCDB(t):
 			writeValue(v,t);
 		case PBool:
